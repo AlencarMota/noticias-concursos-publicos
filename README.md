@@ -1,36 +1,71 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🏛️ Notícias Concursos Públicos
 
-## Getting Started
+Portal completo de notícias sobre concursos públicos com:
+- ✅ Geração de artigos em lote com IA (1-50 artigos de uma vez)
+- ✅ Import via JSON
+- ✅ Design profissional (azul escuro + laranja)
+- ✅ SEO completo, Sitemap, Schema.org
+- ✅ Painel Admin completo
+- ✅ Banco Supabase já configurado
 
-First, run the development server:
+## Supabase já configurado!
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+**Projeto:** `ywjahnbhzqigbdscntgw` (sa-east-1 - São Paulo)
+**Admin:** alencarmota.creator@gmail.com / 36380571
+
+## 🔑 Você só precisa de:
+
+### 1. Service Role Key do Supabase
+Acesse: https://supabase.com/dashboard/project/ywjahnbhzqigbdscntgw/settings/api
+Copie a chave `service_role`
+
+### 2. Deploy no Vercel
+Acesse: https://vercel.com/new
+- Faça upload do ZIP ou conecte ao GitHub
+- Configure as variáveis de ambiente abaixo
+
+## ⚙️ Variáveis de Ambiente (Vercel)
+
+| Variável | Valor |
+|----------|-------|
+| NEXT_PUBLIC_SUPABASE_URL | https://ywjahnbhzqigbdscntgw.supabase.co |
+| NEXT_PUBLIC_SUPABASE_ANON_KEY | eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl3amFobmJoenFpZ2Jkc2NudGd3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE2MTk1NDMsImV4cCI6MjA5NzE5NTU0M30.0p2rDPGdbvBD4coa2jpzvAdKt3Lac5ijKCqN7H9JcfQ |
+| SUPABASE_SERVICE_ROLE_KEY | [pegar no Supabase > Settings > API] |
+| NEXT_PUBLIC_SITE_URL | https://[seu-projeto].vercel.app |
+| ADMIN_JWT_SECRET | ncp_admin_secret_2026_secure |
+
+## 📱 Como usar Import por IA
+
+1. Login: `/admin/login`  
+2. Vá em **Importar / IA**
+3. Cole qualquer texto sobre concursos
+4. Defina quantos artigos quer (até 50)
+5. Clique **Gerar com IA** → **Publicar**
+
+## 🏗️ Estrutura
+
 ```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+app/
+├── page.tsx           # Home
+├── noticia/[slug]/    # Artigo individual
+├── concursos-abertos/ # Listagem de abertos
+├── concursos-previstos/
+├── estado/[sigla]/    # Por estado
+├── banca/[slug]/      # Por banca
+├── area/[slug]/       # Por área
+├── busca/             # Busca
+├── admin/             # Painel admin
+│   ├── login/
+│   ├── dashboard/
+│   ├── noticias/
+│   ├── importar/      # ⭐ Import por IA
+│   ├── bancas/
+│   ├── orgaos/
+│   ├── areas/
+│   └── configuracoes/
+└── api/
+    ├── auth/login|logout
+    ├── importar/      # Import JSON
+    ├── importar-ia/   # IA geração
+    └── admin/         # CRUD admin
+```
